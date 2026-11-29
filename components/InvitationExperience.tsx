@@ -1,26 +1,28 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Music2, Pause } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { brideName, groomName } from "@/lib/invitation";
 
+// The soundtrack starts with one silent second for the opening reveal.
+const MUSIC_LEAD_IN_SECONDS = 1;
+
 export function InvitationExperience({ children }: { children: React.ReactNode }) {
   const [cover, setCover] = useState<"sealed" | "playing" | "open">("sealed");
   const [music, setMusic] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
+  const musicOutput = useRef<{ context: AudioContext; gain: GainNode }>(null);
+  const pauseTimer = useRef<number | undefined>(undefined);
   const page = useRef<HTMLDivElement>(null);
 
-  const playMusic = useCallback(() => {
-    void audio.current?.play().catch(() => setMusic(false));
+  useEffect(() => () => {
+    window.clearTimeout(pauseTimer.current);
+    void musicOutput.current?.context.close();
   }, []);
-
-  useEffect(() => {
-    if (cover === "open") playMusic();
-  }, [cover, playMusic]);
 
   useEffect(() => {
     if (cover === "open") return;
@@ -78,8 +80,7 @@ export function InvitationExperience({ children }: { children: React.ReactNode }
   }, [cover]);
 
   function unseal() {
-    // Prepare the player during the tap so it can start after the cover opens.
-    audio.current?.load();
+    playMusic();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCover("open");
       return;
@@ -88,9 +89,59 @@ export function InvitationExperience({ children }: { children: React.ReactNode }
     video.current?.play().catch(() => setCover("open"));
   }
 
+  function playMusic() {
+    const player = audio.current;
+    if (!player) return;
+
+    if (!musicOutput.current) {
+      const context = new AudioContext();
+      const gain = context.createGain();
+      context.createMediaElementSource(player).connect(gain).connect(context.destination);
+      musicOutput.current = { context, gain };
+    }
+
+    // Resume the audio context and start playback within the button's click.
+    void musicOutput.current.context.resume().catch(() => {});
+    if (pauseTimer.current !== undefined) {
+      window.clearTimeout(pauseTimer.current);
+      pauseTimer.current = undefined;
+      fadeMusicIn();
+    }
+    void player.play().then(() => {
+      if (!player.paused && pauseTimer.current === undefined) setMusic(true);
+    }).catch(() => setMusic(false));
+  }
+
+  function fadeMusicIn() {
+    const output = musicOutput.current;
+    if (output && pauseTimer.current === undefined) {
+      output.gain.gain.setTargetAtTime(1, output.context.currentTime, .12);
+    }
+  }
+
+  function musicStopped() {
+    window.clearTimeout(pauseTimer.current);
+    pauseTimer.current = undefined;
+    setMusic(false);
+  }
+
   function toggleMusic() {
-    if (music) audio.current?.pause();
-    else playMusic();
+    const player = audio.current;
+    const output = musicOutput.current;
+    if (!player) return;
+    if (player.paused || pauseTimer.current !== undefined) {
+      if (player.ended) player.currentTime = MUSIC_LEAD_IN_SECONDS;
+      playMusic();
+      return;
+    }
+    if (!output) return;
+
+    output.gain.gain.setTargetAtTime(0, output.context.currentTime, .12);
+    setMusic(false);
+    pauseTimer.current = window.setTimeout(() => {
+      pauseTimer.current = undefined;
+      player.pause();
+    }, 750);
   }
 
   return <>
@@ -101,7 +152,7 @@ export function InvitationExperience({ children }: { children: React.ReactNode }
     </div>}
     <div ref={page} tabIndex={-1} inert={cover !== "open"} className="invitation">
       {children}
-      <audio ref={audio} src="/aarambh/alfaaz.mp3" preload="metadata" onPlay={() => setMusic(true)} onPause={() => setMusic(false)} onEnded={() => setMusic(false)} />
+      <audio ref={audio} src="/aarambh/alfaaz.mp3" preload="auto" onPlaying={fadeMusicIn} onPause={musicStopped} onEnded={musicStopped} onError={musicStopped} />
       <button type="button" className="music" onClick={toggleMusic} aria-pressed={music} aria-label={music ? "Pause Alfaaz" : "Play Alfaaz"}>
         {music ? <Pause size={18} /> : <Music2 size={18} />}
       </button>
