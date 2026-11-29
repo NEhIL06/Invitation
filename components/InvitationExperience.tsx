@@ -101,8 +101,8 @@ export function InvitationExperience({ children }: { children: React.ReactNode }
     </div>}
     <div ref={page} tabIndex={-1} inert={cover !== "open"} className="invitation">
       {children}
-      <audio ref={audio} src="/aarambh/ishq-hai.mp3" preload="metadata" onPlay={() => setMusic(true)} onPause={() => setMusic(false)} onEnded={() => setMusic(false)} />
-      <button type="button" className="music" onClick={toggleMusic} aria-pressed={music} aria-label={music ? "Pause Ishq Hai" : "Play Ishq Hai"}>
+      <audio ref={audio} src="/aarambh/alfaaz.mp3" preload="metadata" onPlay={() => setMusic(true)} onPause={() => setMusic(false)} onEnded={() => setMusic(false)} />
+      <button type="button" className="music" onClick={toggleMusic} aria-pressed={music} aria-label={music ? "Pause Alfaaz" : "Play Alfaaz"}>
         {music ? <Pause size={18} /> : <Music2 size={18} />}
       </button>
     </div>

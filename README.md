@@ -15,4 +15,4 @@ Open `http://localhost:3000`.
 
 The [programme and venue details](lib/invitation.ts) supply the event book, calendar links, countdown, and directions. Event times are in India Standard Time. The [invitation page](app/page.tsx) contains the family's wording from the printed cards.
 
-The page serves optimized photographs, illustrations, the opening film, and the optional “Ishq Hai” soundtrack from `public/aarambh/`. The venue section embeds Google Maps.
+The page serves optimized photographs, illustrations, the opening film, and the “Alfaaz” soundtrack from `public/aarambh/`. The venue section embeds Google Maps.
