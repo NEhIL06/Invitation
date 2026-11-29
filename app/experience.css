@@ -68,7 +68,25 @@ header > p:last-child { margin: .75rem auto 0; }
 .hero-type h1 { font-size: clamp(2.65rem, 11.8vw, 5.6rem); margin: .65rem auto .55rem; line-height: .97; }
 .hero-type h1 em { display: block; font: italic .65em/1 Cormorant, serif; color: var(--gold); }
 .hero-date { font-size: 1rem; letter-spacing: .07em; }
-.scroll-cue { position: absolute; bottom: 17px; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; color: #512e20; font: 600 .67rem var(--sans); text-transform: uppercase; letter-spacing: .2em; text-decoration: none; padding: 8px 18px; text-shadow: 0 1px 7px #fff7ed; z-index: 3; }
+.scroll-cue {
+  position: absolute;
+  bottom: max(17px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 8px 18px;
+  color: #512e20;
+  font: 600 .67rem var(--sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: 0 1px 7px #fff7ed;
+}
+.scroll-cue svg { filter: drop-shadow(0 1px 3px #fff7ed); }
 .hero::after, .velvet::before, .velvet::after {
   content: "";
   position: absolute;

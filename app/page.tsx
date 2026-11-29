@@ -28,7 +28,7 @@ export default function Home() {
           <h1 id="couple-names">{brideName} <em>&</em> {groomName}</h1>
           <p className="hero-date">24 January 2027 · Durg</p>
         </div>
-        <a className="scroll-cue" href="#invitation">Scroll <ChevronDown size={17} /></a>
+        <a className="scroll-cue" href="#invitation" aria-label="Scroll to invitation">Scroll <ChevronDown size={17} aria-hidden="true" /></a>
       </section>
 
       <section className="letter-section" id="invitation" aria-label="Invitation from the Chandrakar families">
