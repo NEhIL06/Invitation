@@ -1,7 +1,6 @@
 import { ChevronDown, MapPin, Navigation } from "lucide-react";
 import { InvitationExperience } from "@/components/InvitationExperience";
 import { DateReveal } from "@/components/DateReveal";
-import { PhotoMemories } from "@/components/PhotoMemories";
 import { ProgrammeBook } from "@/components/ProgrammeBook";
 import { brideName, coupleNames, directions, groomName, mapEmbed, people, venue, weddingDate } from "@/lib/invitation";
 
@@ -55,7 +54,7 @@ export default function Home() {
         </article>)}</div>
         <p className="couple-note" data-rise>“Your presence will make these events more memorable.”</p>
       </section>
-      <DateReveal /><PhotoMemories /><ProgrammeBook />
+      <DateReveal /><ProgrammeBook />
       <section className="venue velvet" aria-labelledby="venue-title">
         <header data-rise><p className="script">Join us in Durg</p><h2 id="venue-title">The Wedding Venue</h2></header>
         <article className="venue-card">

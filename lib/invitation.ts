@@ -42,11 +42,3 @@ export function calendarLink(event: (typeof events)[number]) {
   return "https://calendar.google.com/calendar/render?" + params;
 }
 
-export const photos = [
-  { id: "2062", alt: `${brideName} and ${groomName} walking down a sunlit corridor` },
-  { id: "2120", alt: "The couple sharing a smile in front of red roses" },
-  { id: "2397", alt: `${brideName} receiving a bouquet from ${groomName}` },
-  { id: "2401", alt: `${brideName} holding red roses beside ${groomName}` },
-  { id: "2505", alt: `${brideName} twirling as ${groomName} holds her hand` },
-  { id: "2016", alt: `${brideName} and ${groomName} standing together` },
-];

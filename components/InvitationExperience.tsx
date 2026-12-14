@@ -10,9 +10,10 @@ import { brideName, groomName } from "@/lib/invitation";
 // The soundtrack starts with one silent second for the opening reveal.
 const MUSIC_LEAD_IN_SECONDS = 1;
 
-function scheduleScrollHint(scrolling: Lenis) {
+// Once the opening film has finished, drift the page down a little so guests
+// see there is more below. Any touch, wheel or key press hands control back.
+function scheduleAutoScroll(scrolling: Lenis) {
   const input = new AbortController();
-  const easing = gsap.parseEase("sine.inOut");
   let moving = false;
 
   const delay = window.setTimeout(() => {
@@ -22,21 +23,15 @@ function scheduleScrollHint(scrolling: Lenis) {
     }
 
     moving = true;
-    scrolling.scrollTo(36, {
-      duration: .65,
-      easing,
+    scrolling.scrollTo(Math.round(window.innerHeight * .4), {
+      duration: 1.6,
+      easing: gsap.parseEase("power2.inOut"),
       onComplete: () => {
-        scrolling.scrollTo(0, {
-          duration: .8,
-          easing,
-          onComplete: () => {
-            moving = false;
-            input.abort();
-          },
-        });
+        moving = false;
+        input.abort();
       },
     });
-  }, 1100);
+  }, 5000);
 
   function cancel() {
     window.clearTimeout(delay);
@@ -82,7 +77,7 @@ export function InvitationExperience({ children }: { children: React.ReactNode }
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     const motionAllowed = "(prefers-reduced-motion: no-preference)";
-    let showScrollHint = window.matchMedia(motionAllowed).matches;
+    let autoScroll = window.matchMedia(motionAllowed).matches;
     mm.add(motionAllowed, () => {
       const scrolling = new Lenis({
         smoothWheel: true,
@@ -95,8 +90,8 @@ export function InvitationExperience({ children }: { children: React.ReactNode }
       scrolling.on("scroll", ScrollTrigger.update);
       const tick = (seconds: number) => scrolling.raf(seconds * 1000);
       gsap.ticker.add(tick);
-      const cancelScrollHint = showScrollHint ? scheduleScrollHint(scrolling) : undefined;
-      showScrollHint = false;
+      const cancelAutoScroll = autoScroll ? scheduleAutoScroll(scrolling) : undefined;
+      autoScroll = false;
       gsap.from(".hero-type > *", { y: 15, opacity: 0, duration: .75, stagger: .09, clearProps: "all" });
       gsap.to(".hero-scenery", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
       const frame = page.current!.querySelector<HTMLElement>(".scroll-frame")!;
@@ -117,7 +112,7 @@ export function InvitationExperience({ children }: { children: React.ReactNode }
         gsap.from(el, { y: 22, opacity: 0, duration: .7, clearProps: "all", scrollTrigger: { trigger: el, start: "top 94%", once: true } });
       });
       return () => {
-        cancelScrollHint?.();
+        cancelAutoScroll?.();
         gsap.ticker.remove(tick);
         scrolling.destroy();
       };

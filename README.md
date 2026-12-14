@@ -1,6 +1,6 @@
 # Shrinkhala & Siddharth’s wedding invitation
 
-A mobile invitation for the Chandrakar wedding on 23–24 January 2027. The Design2 branch follows the Shubh Aarambh reference with a filmed opening, a parchment invitation, family portraits, a pull-to-reveal date, a photo gallery, and a programme guests can leaf through.
+A mobile invitation for the Chandrakar wedding on 23–24 January 2027. The Design2 branch follows the Shubh Aarambh reference with a filmed opening, a parchment invitation, family portraits, a pull-to-reveal date, and a programme guests can leaf through.
 
 ## Run locally
 
